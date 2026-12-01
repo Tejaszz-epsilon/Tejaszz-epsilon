@@ -5,6 +5,10 @@ on:
     - cron: "30 */6 * * *"   # every 6 hours
   workflow_dispatch:
 
+concurrency:
+  group: readme-commits
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
@@ -36,7 +40,7 @@ jobs:
           line = f"[**{r['name']}**]({r['html_url']})" + (f" - {desc}" if desc else "")
           block = f"<!--BUILDING:START-->{line}<!--BUILDING:END-->"
 
-          for path in ("README.md", "README.glass.md"):
+          for path in ("README.md", "README.neon.md", "README.glass.md", "README.terminal.md"):
               if not os.path.exists(path):
                   continue
               text = open(path, encoding="utf-8").read()
@@ -53,5 +57,6 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git commit -am "chore: update currently building"
+            git pull --rebase
             git push
           fi

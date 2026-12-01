@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+
+# alternate profile designs: kept locally, not published
+README.glass.md
+README.terminal.md
+README.neon.md
+assets/header.svg
+assets/header-glass.svg
+assets/terminal.svg
